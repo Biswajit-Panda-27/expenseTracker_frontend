@@ -9,9 +9,9 @@ export default function Navbar() {
 
   useEffect(() => {
     const userEmail = localStorage.getItem("email");
-    const userId = localStorage.getItem("userId");
+    const storedUserId = localStorage.getItem("userId");
     setEmail(userEmail);
-    setUserId(userId);
+    setUserId(storedUserId);
   }, []);
 
   const handleLogout = () => {
@@ -23,34 +23,50 @@ export default function Navbar() {
 
   return (
     <motion.div
-      className="bg-yellow-500 text-white p-2 flex justify-between items-center gap-14 "
+      className="bg-yellow-500 text-white px-4 py-3 
+                 flex flex-col md:flex-row 
+                 md:justify-between md:items-center 
+                 gap-3"
       initial={{ y: -50 }}
       animate={{ y: 0 }}
     >
-      <h1 className="font-bold text-lg pacifico-regular">Expense Tracker</h1>
+      {/* Title */}
+      <h1 className="font-bold text-lg md:text-xl text-center md:text-left pacifico-regular">
+        Expense Tracker
+      </h1>
 
-      <div className="flex justify-end gap-4">
-        {/* for email */}
-        <div className=" px-3 rounded text-sm flex justify-center items-center ">
-          <p className="comic-relief-regular underline">email ID:</p>
-          {email && <span className="px-3 py-1 rounded text-sm">{email}</span>}
-        </div>
+      {/* User Info Section */}
+      <div className="flex flex-col sm:flex-row 
+                      items-center justify-center 
+                      gap-2 sm:gap-4 text-sm">
 
-        {/* for userId */}
-        <div className=" px-3 rounded text-sm flex justify-center items-center ">
-          <p className="comic-relief-regular underline">user ID:</p>
-          {userId && (
-            <span className=" px-3 py-1 rounded text-sm">{userId}</span>
-          )}
-        </div>
+        {/* Email */}
+        {email && (
+          <div className="flex items-center gap-2 bg-white/20 px-3 py-1 rounded-lg">
+            <p className="underline">Email:</p>
+            <span className="break-all">{email}</span>
+          </div>
+        )}
+
+        {/* User ID */}
+        {userId && (
+          <div className="flex items-center gap-2 bg-white/20 px-3 py-1 rounded-lg">
+            <p className="underline">User ID:</p>
+            <span className="break-all">{userId}</span>
+          </div>
+        )}
       </div>
-      {/* for logout */}
-      <button
-        onClick={handleLogout}
-        className="bg-red-500 px-3 py-1 rounded hover:bg-red-600 transition "
-      >
-        Logout
-      </button>
+
+      {/* Logout Button */}
+      <div className="flex justify-center md:justify-end">
+        <button
+          onClick={handleLogout}
+          className="bg-red-500 px-4 py-1.5 rounded-lg 
+                     hover:bg-red-600 transition text-sm"
+        >
+          Logout
+        </button>
+      </div>
     </motion.div>
   );
 }
