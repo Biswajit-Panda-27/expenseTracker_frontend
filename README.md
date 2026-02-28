@@ -55,7 +55,7 @@ expense-tracker-frontend/
 
 ⚙️ Installation & Setup
 1️⃣ Clone the Repository
-git clone https://github.com/your-username/your-frontend-repo.git
+git clone https://github.com/Biswajit-Panda-27/expenseTracker_frontend.git
 cd your-frontend-repo
 
 2️⃣ Install Dependencies
