@@ -1,16 +1,76 @@
-# React + Vite
+🚀 Expense Tracker Frontend (React + Vite)
+A modern and responsive frontend for the Expense Tracker application built using React, Vite, Tailwind CSS, and Axios.
+This application connects to a FastAPI backend and allows users to manage their expenses with authentication.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+📌 Features
+✅ User Signup & Login
+✅ JWT Authentication Integration
+✅ Add Expense
+✅ View All Expenses
+✅ Filter by Date
+✅ Protected Dashboard Route
+✅ Toast Notifications
+✅ Smooth Animations using Framer Motion
+✅ Responsive UI with Tailwind CSS
 
-Currently, two official plugins are available:
+🛠️ Tech Stack
+Frontend Library: React
+Build Tool: Vite
+Routing: React Router
+HTTP Client: Axios
+Styling: Tailwind CSS
+Animation: Framer Motion
+Notifications: React Toastify
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+expense-tracker-frontend/
+│
+├── public/
+├── src/
+│   ├── API/
+│   │   └── axios.js
+│   │
+│   ├── assets/
+│   │   └── icons-expense-tracker.svg
+│   │
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── TransactionForm.jsx
+│   │   └── TransactionList.jsx
+│   │
+│   ├── pages/
+│   │   ├── Dashboard.jsx
+│   │   ├── Login.jsx
+│   │   └── Signup.jsx
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   ├── App.css
+│   └── index.css
+│
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
 
-## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+⚙️ Installation & Setup
+1️⃣ Clone the Repository
+git clone https://github.com/your-username/your-frontend-repo.git
+cd your-frontend-repo
 
-## Expanding the ESLint configuration
+2️⃣ Install Dependencies
+npm install
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+3️⃣ Run Development Server
+npm run dev
+
+App will run at:
+http://localhost:5173
+
+🔐 Authentication Flow
+User signs up
+User logs in
+JWT token is stored (usually in localStorage)
+Token is sent in headers:
+Authorization: Bearer <token>
+
